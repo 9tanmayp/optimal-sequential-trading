@@ -27,19 +27,29 @@ The five-step nominal policy begins with abstention at very low confidence, then
 
 ## Mathematical model
 
-Let the unknown trade outcome be $Y\in\{0,1\}$ with posterior probability $p=\Pr(Y=1\mid\mathcal F_t)$. A successful trade yields $Gd^t-f$ and an unsuccessful one yields $-L-f$, where $d\in[0,1]$ is opportunity decay and $f$ is a transaction fee. Trading immediately has expected payoff
+Let the unknown trade outcome be $Y\in\lbrace 0,1\rbrace $ with posterior probability $p=\Pr(Y=1\mid\mathcal{F}_t)$. A successful trade yields $Gd^t-f$ and an unsuccessful one yields $-L-f$, where $d\in[0,1]$ is opportunity decay and $f$ is a transaction fee. Trading immediately has expected payoff
 
-$$g_t(p)=p(Gd^t-f)-(1-p)(L+f).$$
+```math
+g_t(p)=p(Gd^t-f)-(1-p)(L+f).
+```
 
 At each nonterminal time the trader can trade, abstain, wait for a free but noisy signal, or purchase a signal from a menu of sources. Source $j$ has cost $c_j$, expiration probability $h_j$ and binary observation likelihoods. Costs are paid before expiration; if the opportunity expires, the decision ends with no trade and no refund.
 
 For conditionally independent symmetric signals with accuracy $a_j$,
 
-$$q_j(p)=pa_j+(1-p)(1-a_j),\quad p_j^+=\frac{pa_j}{q_j(p)},\quad p_j^-=\frac{p(1-a_j)}{1-q_j(p)}.$$
+```math
+q_j(p)=pa_j+(1-p)(1-a_j),\quad p_j^+=\frac{pa_j}{q_j(p)},\quad p_j^-=\frac{p(1-a_j)}{1-q_j(p)}.
+```
 
 At the deadline, $V_H(p)=\max(0,g_H(p))$. At earlier steps:
 
-$$V_t(p)=\max\left\{0,\ g_t(p),\ \max_j\left[-c_j+(1-h_j)\left(q_j(p)V_{t+1}(p_j^+)+(1-q_j(p))V_{t+1}(p_j^-)\right)\right]\right\}.$$
+Define the continuation value for source $j$ as
+
+$C_{t,j}(p)=-c_j+(1-h_j)[q_j(p)V_{t+1}(p_j^+)+(1-q_j(p))V_{t+1}(p_j^-)].$
+
+The optimal value is then
+
+$V_t(p)=\max(0,g_t(p),C_{t,1}(p),\ldots,C_{t,J}(p)).$
 
 Zero-probability branches are omitted. The implementation also generalizes the belief from a scalar to a probability vector over a latent outcome, a persistent shared information bit and an uncertain signal regime. The posterior over these variables is updated jointly rather than treating correlated signals as independent.
 
@@ -93,7 +103,7 @@ pytest -q
 python -m sequential_trading.experiments --episodes 40000 --seed 20261205 --output results
 ```
 
-For the original experiment environment, install `requirements-repro.txt` before installing the project on Python 3.13. GitHub Actions runs the unit tests on push and pull request. The workflow is included but has not been run on GitHub in the local build.
+For the original experiment environment, install `requirements-repro.txt` before installing the project on Python 3.13. GitHub Actions runs the unit tests on push and pull request. See the [GitHub Actions test history](https://github.com/9tanmayp/optimal-sequential-trading/actions/workflows/tests.yml) for the latest results.
 
 To inspect the research interactively, open [`notebooks/research_walkthrough.ipynb`](notebooks/research_walkthrough.ipynb) after installing the package in the notebook's Python environment. The notebook includes precomputed outputs and is also runnable from top to bottom.
 

@@ -2,13 +2,15 @@
 
 ## 1. Contract, timing and utility
 
-A latent outcome $Y\in\{0,1\}$ is drawn at the beginning of each opportunity. At time $t\in\{0,\ldots,H\}$ an alive trader can stop and trade, stop and abstain, or choose an information source (if $t<H$). A trade settles the decision for net payoff $u_t=Gd^t-f$ when $Y=1$, and $v=-L-f$ when $Y=0$. Abstention pays zero. A source $j$ costs $c_j\ge0$, advances time by one step, and destroys the opportunity with probability $h_j$. The information cost is sunk whether or not the opportunity survives. If alive, the trader observes a binary signal and can choose again. The trader cannot trade after expiration.
+A latent outcome $Y\in\lbrace 0,1\rbrace $ is drawn at the beginning of each opportunity. At time $t\in\lbrace 0,\ldots,H\rbrace $ an alive trader can stop and trade, stop and abstain, or choose an information source (if $t<H$). A trade settles the decision for net payoff $u_t=Gd^t-f$ when $Y=1$, and $v=-L-f$ when $Y=0$. Abstention pays zero. A source $j$ costs $c_j\ge0$, advances time by one step, and destroys the opportunity with probability $h_j$. The information cost is sunk whether or not the opportunity survives. If alive, the trader observes a binary signal and can choose again. The trader cannot trade after expiration.
 
 The objective is to maximize expected total net payoff, including all incurred acquisition and execution costs. This is risk-neutral expected utility, not Sharpe-ratio maximization. No information is obtained for free at time zero beyond the prior. “Wait” is a zero-monetary-cost source with a weak signal and nonzero hazard. Purchase is an action class with several sources. A non-informative waiting action can be represented by accuracy 0.5.
 
 The immediate trade payoff is
 
-$$g_t(p)=p u_t+(1-p)v=p(Gd^t+L)-(L+f).$$
+```math
+g_t(p)=p u_t+(1-p)v=p(Gd^t+L)-(L+f).
+```
 
 For positive $Gd^t+L$, trade is weakly preferable to abstention when $p\ge (L+f)/(Gd^t+L)$; the threshold may exceed one if fees outweigh the gain. At zero denominator use the direct payoff instead. The option to abstain is always available, so optimal value from the current decision is nonnegative. Realized net payoff can nevertheless be negative, including sunk acquisition costs.
 
@@ -16,17 +18,21 @@ For positive $Gd^t+L$, trade is weakly preferable to abstention when $p\ge (L+f)
 
 Suppose a symmetric binary signal $S$ has $\Pr(S=+\mid Y=1)=\Pr(S=-\mid Y=0)=a$. Let $p$ be the initial prior and $q=pa+(1-p)(1-a)$. Bayes' rule gives
 
-$$p^+=\frac{pa}{q},\qquad p^-=\frac{p(1-a)}{1-q}.$$
+```math
+p^+=\frac{pa}{q},\qquad p^-=\frac{p(1-a)}{1-q}.
+```
 
 Without dividing by possibly zero observation probabilities, the expected payoff from acquiring and stopping after one step is
 
-$$A(p,a)=-c+(1-h)\left[\max\{0,pa u_1+(1-p)(1-a)v\}+\max\{0,p(1-a)u_1+(1-p)a v\}\right].$$
+```math
+A(p,a)=-c+(1-h)[\max\lbrace 0,pa u_1+(1-p)(1-a)v\rbrace +\max\lbrace 0,p(1-a)u_1+(1-p)a v\rbrace ].
+```
 
-This expression compares to $\max\{0,g_0(p)\}$. For the user-defined example with $p=.60,a=.80,G=L=100,f=0,d=1,c=5,h=.19$, $q=.56$, $p^+=6/7$ and $p^-=3/11$. The positive-signal branch contributes $0.48\cdot100-0.08\cdot100=40$ and the negative-signal branch contributes zero because abstention dominates trading. Consequently $A=-5+0.81\cdot40=27.40>20$.
+This expression compares to $\max\lbrace 0,g_0(p)\rbrace $. For the user-defined example with $p=.60,a=.80,G=L=100,f=0,d=1,c=5,h=.19$, $q=.56$, $p^+=6/7$ and $p^-=3/11$. The positive-signal branch contributes $0.48\cdot100-0.08\cdot100=40$ and the negative-signal branch contributes zero because abstention dominates trading. Consequently $A=-5+0.81\cdot40=27.40>20$.
 
 ### Why free information cannot hurt
 
-Let $U(p)=\max\{0,g_t(p)\}$. It is convex as the maximum of two affine functions. The posterior is a martingale: $\mathbb E[p'\mid p]=p$. Thus Jensen's inequality implies $\mathbb E[U(p')\mid p]\ge U(p)$. Equivalently, a decision-maker can ignore the information and execute the same action. In Blackwell's decision-theoretic ordering, a more informative experiment weakly improves optimal expected utility when actions, timing and costs are held fixed.
+Let $U(p)=\max\lbrace 0,g_t(p)\rbrace $. It is convex as the maximum of two affine functions. The posterior is a martingale: $\mathbb{E}[p'\mid p]=p$. Thus Jensen's inequality implies $\mathbb{E}[U(p')\mid p]\ge U(p)$. Equivalently, a decision-maker can ignore the information and execute the same action. In Blackwell's decision-theoretic ordering, a more informative experiment weakly improves optimal expected utility when actions, timing and costs are held fixed.
 
 This does **not** imply that forced acquisition is beneficial when cost, decay or expiration differs. Under the assumed model, optional acquisition cannot reduce the optimum because stopping remains feasible. Under a misspecified model, the implemented policy may perform worse under the true distribution than a simpler policy. These distinctions are tested separately.
 
@@ -34,13 +40,17 @@ This does **not** imply that forced acquisition is beneficial when cost, decay o
 
 With a known accuracy vector $a_j$, the scalar belief $p$ and time $t$ are sufficient. Put $q_j=pa_j+(1-p)(1-a_j)$. The continuation value is
 
-$$C_{t,j}(p)=-c_j+(1-h_j)\big[q_jV_{t+1}(p_j^+)+(1-q_j)V_{t+1}(p_j^-)\big].$$
+```math
+C_{t,j}(p)=-c_j+(1-h_j)\big[q_jV_{t+1}(p_j^+)+(1-q_j)V_{t+1}(p_j^-)\big].
+```
 
 Terminal condition: $V_H(p)=\max(0,g_H(p))$.
 
 Bellman equation:
 
-$$V_t(p)=\max(0,g_t(p),C_{t,1}(p),\ldots,C_{t,J}(p)).$$
+```math
+V_t(p)=\max(0,g_t(p),C_{t,1}(p),\ldots,C_{t,J}(p)).
+```
 
 Backward induction is valid because the state at time $t+1$ summarizes the future likelihood of all possible observations and the remaining actions; all costs already incurred are sunk. A maximizing action at every state defines an optimal policy. Ties are resolved by preferring abstention, then trade, then the earliest source in the declared order (up to floating-point tolerance in the exact solver).
 
@@ -50,9 +60,9 @@ The belief-grid algorithm tabulates $V_t$ on a uniform grid including 0 and 1 an
 
 For the scalar model fix the likelihoods and all contract/source parameters. A deterministic history-dependent policy has expected value affine in the initial belief $p$, since its conditional expected payoffs under $Y=0,1$ are fixed. The optimum over finitely many possible deterministic policies is a convex, piecewise-linear function (the finite-horizon POMDP argument). Randomization is unnecessary for a fixed Bayesian prior.
 
-Since abstention is feasible, $V_t(p)\ge0$. At $p=0$, all trade payoffs are nonpositive and acquisition costs are nonnegative, so $V_t(0)=0$. Convexity and nonnegativity imply that the set $\{p:V_t(p)=0\}$ is a closed interval containing 0 (possibly degenerate, possibly the whole domain).
+Since abstention is feasible, $V_t(p)\ge0$. At $p=0$, all trade payoffs are nonpositive and acquisition costs are nonnegative, so $V_t(0)=0$. Convexity and nonnegativity imply that the set $\lbrace p:V_t(p)=0\rbrace $ is a closed interval containing 0 (possibly degenerate, possibly the whole domain).
 
-Likewise, $V_t(p)-g_t(p)$ is nonnegative and convex. If $g_t(1)\ge0$, no acquisition can improve on immediate trading at $p=1$: the outcome is already known, the winning payoff cannot increase with time, expiration can only destroy a nonnegative payoff, and information costs are nonnegative. Therefore $V_t(1)=g_t(1)$ and the set $\{p:V_t(p)=g_t(p)\}$ is a closed interval containing 1. If winning payoff is negative, trade may have no optimal region. Boundaries can coincide or involve ties.
+Likewise, $V_t(p)-g_t(p)$ is nonnegative and convex. If $g_t(1)\ge0$, no acquisition can improve on immediate trading at $p=1$: the outcome is already known, the winning payoff cannot increase with time, expiration can only destroy a nonnegative payoff, and information costs are nonnegative. Therefore $V_t(1)=g_t(1)$ and the set $\lbrace p:V_t(p)=g_t(p)\rbrace $ is a closed interval containing 1. If winning payoff is negative, trade may have no optimal region. Boundaries can coincide or involve ties.
 
 Under the nondegenerate case of positive winning and negative losing payoffs, the strict continuation region between the outer stopping regions is an interval (or empty). This does **not** prove that the optimal source varies monotonically within that interval; multiple source switches or re-entrant source regions can occur. The numerical policy map exhibits such a case at $t=3$. The theorem also does not say that the boundaries vary monotonically with remaining time in arbitrary contract specifications.
 
@@ -62,19 +72,25 @@ If the hidden model includes reliability or persistent dependence, $p$ alone nee
 
 To model persistent dependence, draw a common bit $C$ which matches $Y$ with probability $\kappa$. For each source observation, independently conditional on $(Y,C)$, copy $C$ with probability $r$ or draw a private binary signal with accuracy $a_j$ otherwise. Write
 
-$$\ell_j(y,c)=\Pr(S_j=+\mid y,c)=r c+(1-r)[ya_j+(1-y)(1-a_j)].$$
+```math
+\ell_j(y,c)=\Pr(S_j=+\mid y,c)=r c+(1-r)[ya_j+(1-y)(1-a_j)].
+```
 
-The copying probability $r$ is **not generally a correlation coefficient**. In the controlled experiment with equal private and common accuracy $a_j=\kappa=.75$, the marginal signal accuracy stays at .75, while the conditional correlation of two observations given $Y$ is $r^2$. This follows from the law of total covariance: conditional covariance is $r^2\operatorname{Var}(C\mid Y)$, and each binary signal has variance $.75(1-.75)$ given $Y$.
+The copying probability $r$ is **not generally a correlation coefficient**. In the controlled experiment with equal private and common accuracy $a_j=\kappa=.75$, the marginal signal accuracy stays at .75, while the conditional correlation of two observations given $Y$ is $r^2$. This follows from the law of total covariance: conditional covariance is $r^2\mathrm{Var}(C\mid Y)$, and each binary signal has variance $.75(1-.75)$ given $Y$.
 
 For uncertain reliability, include a static scenario index $M$ in the latent state $K=(Y,C,M)$. The scenario changes the prior and/or likelihood matrix and is drawn once per episode. Let $b_k$ be the posterior mass on state $k$. The generalized update is
 
-$$q_j=\sum_k b_k\ell_{kj},\quad b_k^+=b_k\ell_{kj}/q_j,\quad b_k^-=b_k(1-\ell_{kj})/(1-q_j).$$
+```math
+q_j=\sum_k b_k\ell_{kj},\quad b_k^+=b_k\ell_{kj}/q_j,\quad b_k^-=b_k(1-\ell_{kj})/(1-q_j).
+```
 
 The payoff uses $p=\sum_k b_kY_k$ and the Bellman recursion replaces scalar posteriors with these belief vectors. A model-aware policy learns about both the outcome and the reliability regime through the same observations.
 
 Conditional on $K$, observations are independent. If the history contains $n_j^+$ and $n_j^-$ observations from each source, the unnormalized posterior is
 
-$$w_k=b_k^0\prod_{j=1}^J\ell_{kj}^{n_j^+}(1-\ell_{kj})^{n_j^-}.$$
+```math
+w_k=b_k^0\prod_{j=1}^J\ell_{kj}^{n_j^+}(1-\ell_{kj})^{n_j^-}.
+```
 
 The order of observations does not matter to the likelihood; neither does adaptive selection of actions, because conditional on the observed history and the policy's independent randomization, choosing a source contributes no extra latent-state likelihood. Survival is independent of the latent state by assumption. Time equals the sum of all counts, so the count vector is a sufficient statistic. Costs need not be stored in the state since the criterion is risk-neutral and past costs are sunk.
 
@@ -82,19 +98,25 @@ The order of observations does not matter to the likelihood; neither does adapti
 
 ## 6. Robust minimax optimal stopping
 
-The ambiguity set is a finite collection of static data-generating models $m=1,\ldots,M$ sharing action costs, hazards and contract terms. Nature selects one scenario before the episode. The trader does not observe it and may use a policy randomized at the start of the episode. For each deterministic history policy $\pi$, define $A_{m\pi}=\mathbb E_m[R(\pi)]$ using exact policy evaluation.
+The ambiguity set is a finite collection of static data-generating models $m=1,\ldots,M$ sharing action costs, hazards and contract terms. Nature selects one scenario before the episode. The trader does not observe it and may use a policy randomized at the start of the episode. For each deterministic history policy $\pi$, define $A_{m\pi}=\mathbb{E}_m[R(\pi)]$ using exact policy evaluation.
 
 The robust objective is
 
-$$\max_{x\in\Delta(\Pi)}\min_m\sum_{\pi}x_\pi A_{m\pi}.$$
+```math
+\max_{x\in\Delta(\Pi)}\min_m\sum_{\pi}x_\pi A_{m\pi}.
+```
 
 Over a current finite policy set $P$, solve the restricted master LP:
 
-$$\max_{x,z} z\quad\text{s.t.}\quad A_Px\ge z\mathbf1,\quad\mathbf1^\top x=1,\quad x\ge0.$$
+```math
+\max_{x,z} z\quad\mathrm{s.t.}\quad A_Px\ge z\mathbf{1},\quad\mathbf{1}^\top x=1,\quad x\ge0.
+```
 
 Its value $L$ is a feasible lower bound for the full game. The dual yields scenario weights $w\in\Delta_M$. Against those weights, a Bayes-optimal policy solves
 
-$$U=\max_\pi\sum_m w_m A_{m\pi}.$$
+```math
+U=\max_\pi\sum_m w_m A_{m\pi}.
+```
 
 This is exactly the joint latent model in Section 5 with scenario prior $w$. Because $\min_m v_m\le w^\top v$ for any payoff vector, $U$ is an upper bound for the full minimax game. If $U-L$ exceeds tolerance, append the best-response policy and its exact scenario payoff vector to the master LP and repeat. If the gap closes, the mixture is certified optimal to that tolerance. A finite policy space and exact arithmetic support this column-generation argument; implementation reports a numerical bound rather than claiming exact rational arithmetic.
 
