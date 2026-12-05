@@ -1,0 +1,40 @@
+name: Reproduce missing research outputs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reproduce-results.yml'
+permissions:
+  contents: write
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-repro.txt
+      - run: python -m pip install --no-deps -e .
+      - run: pytest -q
+      - run: python -m sequential_trading.experiments --output /tmp/reproduced --episodes 40000 --seed 20261205
+      - name: Restore only missing outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in accuracy_timing.csv correlation.csv delay_cost.csv grid_convergence.csv misspecification.csv oracle_values.csv paired_differences.csv premium_sweep.csv robust_certificate.json strategy_metrics.csv thresholds.csv strategy_comparison.png value_function.png; do
+            if [ ! -f "results/$name" ]; then
+              cp "/tmp/reproduced/$name" "results/$name"
+              git add "results/$name"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo "All expected outputs already exist."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Reproduce missing seeded research outputs"
+          git pull --rebase origin main
+          git push origin HEAD:main
