@@ -1,0 +1,110 @@
+{
+  "nominal": {
+    "immediate": 18.999999999999993,
+    "fixed": 29.160319999999984,
+    "threshold": 29.160319999999984,
+    "myopic": 29.16031999999999,
+    "optimal": 29.323478171481497,
+    "best_simple": 29.16031999999999,
+    "dp_margin": 0.16315817148150558,
+    "fixed_schedule": [
+      2
+    ],
+    "threshold_spec": [
+      2,
+      0.2,
+      0.65
+    ]
+  },
+  "sweep": {
+    "n": 324,
+    "median": 0.0,
+    "mean": 0.03490778651653153,
+    "max": 1.4274613438808297,
+    "within_01": 298,
+    "above_1": 2,
+    "above_5": 0,
+    "largest_case": {
+      "prior": 0.35,
+      "premium_accuracy": 0.86,
+      "premium_cost": 15.0,
+      "hazard_scale": 0.5,
+      "horizon": 3,
+      "immediate": 0.0,
+      "fixed": 3.2397599999999933,
+      "threshold": 4.12263134331917,
+      "myopic": 3.239759999999997,
+      "optimal": 5.550092687199999,
+      "best_simple": 4.12263134331917,
+      "dp_margin": 1.4274613438808297,
+      "fixed_schedule": [
+        2
+      ],
+      "threshold_spec": [
+        1,
+        0.2,
+        0.55
+      ]
+    }
+  },
+  "heldout": {
+    "n": 27,
+    "means": {
+      "immediate": 9.000000000000004,
+      "fixed": 19.49821333333334,
+      "threshold": 19.49821333333334,
+      "myopic": 19.49821333333334,
+      "nominal": 19.34770920037661,
+      "ensemble": 19.34770920037661,
+      "robust": 19.096084725473908
+    },
+    "worst": {
+      "immediate": -17.000000000000007,
+      "fixed": 3.753100800000004,
+      "threshold": 3.753100800000004,
+      "myopic": 3.753100800000004,
+      "nominal": 3.484567456735766,
+      "ensemble": 3.484567456735766,
+      "robust": 2.958164055194814
+    },
+    "mean_regret": {
+      "immediate": 13.979003036198462,
+      "fixed": 3.4807897028651307,
+      "threshold": 3.4807897028651307,
+      "myopic": 3.4807897028651307,
+      "nominal": 3.6312938358218587,
+      "ensemble": 3.6312938358218587,
+      "robust": 3.8829183107245617
+    }
+  },
+  "column_generation": {
+    "n": 24,
+    "iterative": 2,
+    "max_iterations": 3,
+    "max_gap": 8.881784197001252e-15
+  },
+  "survival": {
+    "train_n": 20000,
+    "test_n": 40000,
+    "prior_estimate": 0.5463953604639536,
+    "signal_positive_estimates": [
+      0.31773043440220483,
+      0.6819965306459607
+    ],
+    "hazard_estimates": [
+      0.22052855924978687,
+      0.04050171399132106
+    ],
+    "pooled_hazard": 0.1066549692943978,
+    "means": {
+      "survival_aware": 23.733252378047997,
+      "pooled_hazard": 23.175238913024,
+      "oracle": 23.733252378047997
+    },
+    "paired_gain": 0.5580134650239995,
+    "paired_ci": [
+      0.3315589674556265,
+      0.7844679625923725
+    ]
+  }
+}
