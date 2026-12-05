@@ -122,7 +122,28 @@ This is exactly the joint latent model in Section 5 with scenario prior $w$. Bec
 
 This is a static-scenario robust problem, not an adversary that can switch likelihoods arbitrarily each period. The ambiguity set is a modeling choice, not a statistical confidence set calibrated to market data. A robust policy may give up nominal expected utility to improve worst-case utility. Equal-weight Bayesian model averaging is included separately to distinguish expected-performance optimization from maximin optimization.
 
+## 7. Relation to classical sequential testing
+
+Wald's sequential probability ratio test compares accumulated log-likelihood ratios with two boundaries for a pair of simple hypotheses. A fixed-source, fixed-confidence continuation rule is therefore a natural benchmark: posterior odds equal prior odds multiplied by the likelihood ratio. The present model differs because it has a finite horizon, multiple acquisition actions, monetary costs, expiration and an asymmetric trade-versus-abstain payoff. Classical SPRT optimality for expected sample size subject to error constraints does not automatically imply optimality for this objective. Arrow, Blackwell and Girshick's Bayesian and minimax sequential decision framework is closer to our payoff-based objective.
+
+## 8. Informative opportunity survival
+
+The extension uses a single information source and an outcome-dependent expiration probability. Let a_y be the positive-signal probability and h_y the expiration probability conditional on outcome y. Conditional on the outcome, survival and the signal are independent in each period, and periods are independent. If the opportunity survives t intervals and k of those signals are positive, the posterior is obtained by normalizing the two likelihood weights:
+
+```math
+w_1=p_0(1-h_1)^t a_1^k(1-a_1)^{t-k}
+```
+
+```math
+w_0=(1-p_0)(1-h_0)^t a_0^k(1-a_0)^{t-k}
+```
+
+The current belief is $p=w_1/(w_0+w_1)$. The joint probability of survival and a positive signal is $q_+=p(1-h_1)a_1+(1-p)(1-h_0)a_0$; the analogous negative branch replaces each a by one minus a. The continuation value is acquisition cost subtracted from the probability-weighted values of the two surviving branches; the expired branch pays no additional payoff. This avoids treating the continued availability of a quote as uninformative. The implementation uses synthetic labeled training tapes to estimate the signal likelihoods and hazards and independent test tapes to evaluate realized payoffs. It is not a calibrated limit-order-book model.
+
 ## References and attribution
+
+- Abraham Wald (1945), “Sequential Tests of Statistical Hypotheses,” *Annals of Mathematical Statistics*, 16(2), 117–186. [DOI](https://doi.org/10.1214/aoms/1177731118).
+- Kenneth J. Arrow, David Blackwell and M. A. Girshick (1949), “Bayes and Minimax Solutions of Sequential Decision Problems,” *Econometrica*, 17(3/4), 213–244. [DOI](https://doi.org/10.2307/1905525).
 
 - David Blackwell (1953), “Equivalent Comparisons of Experiments,” *Annals of Mathematical Statistics*, 24(2), 265–272. [DOI](https://doi.org/10.1214/aoms/1177729032). Information ordering and decision value.
 - Richard D. Smallwood and Edward J. Sondik (1973), “The Optimal Control of Partially Observable Markov Processes over a Finite Horizon,” *Operations Research*, 21(5), 1071–1088. [DOI](https://doi.org/10.1287/opre.21.5.1071). Finite-horizon belief-state dynamic programming and piecewise-linear convex values.
