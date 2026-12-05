@@ -1,0 +1,32 @@
+{
+  "lower_bound": 17.231095729243343,
+  "upper_bound": 17.23109572924335,
+  "gap": 7.105427357601002e-15,
+  "iterations": 1,
+  "scenario_values": {
+    "nominal": 28.77113422073663,
+    "weak_signals": 17.231095729243343,
+    "correlated": 22.877471705438282,
+    "lower_prior": 17.231095729243343,
+    "higher_prior": 37.64808690650071
+  },
+  "least_favorable_weights": {
+    "nominal": 0.0,
+    "weak_signals": 0.9319652203555134,
+    "correlated": 0.0,
+    "lower_prior": 0.06803477964448654,
+    "higher_prior": 0.0
+  },
+  "policy_weights": [
+    0.0,
+    0.03830448049503955,
+    0.0,
+    0.9616955195049605,
+    0.0,
+    0.0
+  ],
+  "nominal_optimal_value": 29.323478171481497,
+  "nominal_root_action": "premium",
+  "n": 40000,
+  "seed": 20261205
+}
