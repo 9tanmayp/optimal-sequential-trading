@@ -79,7 +79,7 @@ def tune(model):
             if not selected.any():
                 continue
             q = float(b @ model.positive[:,j])
-            cont = np.full(selected.sum(),-s.cost)
+            cont = np.full(selected.sum(),-s.cost,dtype=float)
             if s.hazard<1:
                 if q>0:
                     cont += (1-s.hazard)*q*rec(child(state,j,True))[selected]
