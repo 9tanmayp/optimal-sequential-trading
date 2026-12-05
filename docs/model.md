@@ -2,7 +2,7 @@
 
 ## 1. Contract, timing and utility
 
-A latent outcome $Y\in\lbrace 0,1\rbrace $ is drawn at the beginning of each opportunity. At time $t\in\lbrace 0,\ldots,H\rbrace $ an alive trader can stop and trade, stop and abstain, or choose an information source (if $t<H$). A trade settles the decision for net payoff $u_t=Gd^t-f$ when $Y=1$, and $v=-L-f$ when $Y=0$. Abstention pays zero. A source $j$ costs $c_j\ge0$, advances time by one step, and destroys the opportunity with probability $h_j$. The information cost is sunk whether or not the opportunity survives. If alive, the trader observes a binary signal and can choose again. The trader cannot trade after expiration.
+A binary latent outcome ($Y=0$ or $Y=1$) is drawn at the beginning of each opportunity. At time $t=0,\ldots,H$ an alive trader can stop and trade, stop and abstain, or choose an information source (if $t<H$). A trade settles the decision for net payoff $u_t=Gd^t-f$ when $Y=1$, and $v=-L-f$ when $Y=0$. Abstention pays zero. A source $j$ costs $c_j\ge0$, advances time by one step, and destroys the opportunity with probability $h_j$. The information cost is sunk whether or not the opportunity survives. If alive, the trader observes a binary signal and can choose again. The trader cannot trade after expiration.
 
 The objective is to maximize expected total net payoff, including all incurred acquisition and execution costs. This is risk-neutral expected utility, not Sharpe-ratio maximization. No information is obtained for free at time zero beyond the prior. “Wait” is a zero-monetary-cost source with a weak signal and nonzero hazard. Purchase is an action class with several sources. A non-informative waiting action can be represented by accuracy 0.5.
 
@@ -25,14 +25,14 @@ p^+=\frac{pa}{q},\qquad p^-=\frac{p(1-a)}{1-q}.
 Without dividing by possibly zero observation probabilities, the expected payoff from acquiring and stopping after one step is
 
 ```math
-A(p,a)=-c+(1-h)[\max\lbrace 0,pa u_1+(1-p)(1-a)v\rbrace +\max\lbrace 0,p(1-a)u_1+(1-p)a v\rbrace ].
+A(p,a)=-c+(1-h)[\max(0,pa u_1+(1-p)(1-a)v)+\max(0,p(1-a)u_1+(1-p)a v)].
 ```
 
-This expression compares to $\max\lbrace 0,g_0(p)\rbrace $. For the user-defined example with $p=.60,a=.80,G=L=100,f=0,d=1,c=5,h=.19$, $q=.56$, $p^+=6/7$ and $p^-=3/11$. The positive-signal branch contributes $0.48\cdot100-0.08\cdot100=40$ and the negative-signal branch contributes zero because abstention dominates trading. Consequently $A=-5+0.81\cdot40=27.40>20$.
+This expression compares to $\max(0,g_0(p))$. For the user-defined example with $p=.60,a=.80,G=L=100,f=0,d=1,c=5,h=.19$, $q=.56$, $p^+=6/7$ and $p^-=3/11$. The positive-signal branch contributes $0.48\cdot100-0.08\cdot100=40$ and the negative-signal branch contributes zero because abstention dominates trading. Consequently $A=-5+0.81\cdot40=27.40>20$.
 
 ### Why free information cannot hurt
 
-Let $U(p)=\max\lbrace 0,g_t(p)\rbrace $. It is convex as the maximum of two affine functions. The posterior is a martingale: $\mathbb{E}[p'\mid p]=p$. Thus Jensen's inequality implies $\mathbb{E}[U(p')\mid p]\ge U(p)$. Equivalently, a decision-maker can ignore the information and execute the same action. In Blackwell's decision-theoretic ordering, a more informative experiment weakly improves optimal expected utility when actions, timing and costs are held fixed.
+Let $U(p)=\max(0,g_t(p))$. It is convex as the maximum of two affine functions. The posterior is a martingale: $\mathbb{E}[p'\mid p]=p$. Thus Jensen's inequality implies $\mathbb{E}[U(p')\mid p]\ge U(p)$. Equivalently, a decision-maker can ignore the information and execute the same action. In Blackwell's decision-theoretic ordering, a more informative experiment weakly improves optimal expected utility when actions, timing and costs are held fixed.
 
 This does **not** imply that forced acquisition is beneficial when cost, decay or expiration differs. Under the assumed model, optional acquisition cannot reduce the optimum because stopping remains feasible. Under a misspecified model, the implemented policy may perform worse under the true distribution than a simpler policy. These distinctions are tested separately.
 
@@ -60,9 +60,9 @@ The belief-grid algorithm tabulates $V_t$ on a uniform grid including 0 and 1 an
 
 For the scalar model fix the likelihoods and all contract/source parameters. A deterministic history-dependent policy has expected value affine in the initial belief $p$, since its conditional expected payoffs under $Y=0,1$ are fixed. The optimum over finitely many possible deterministic policies is a convex, piecewise-linear function (the finite-horizon POMDP argument). Randomization is unnecessary for a fixed Bayesian prior.
 
-Since abstention is feasible, $V_t(p)\ge0$. At $p=0$, all trade payoffs are nonpositive and acquisition costs are nonnegative, so $V_t(0)=0$. Convexity and nonnegativity imply that the set $\lbrace p:V_t(p)=0\rbrace $ is a closed interval containing 0 (possibly degenerate, possibly the whole domain).
+Since abstention is feasible, $V_t(p)\ge0$. At $p=0$, all trade payoffs are nonpositive and acquisition costs are nonnegative, so $V_t(0)=0$. Convexity and nonnegativity imply that the set of beliefs satisfying $V_t(p)=0$ is a closed interval containing 0 (possibly degenerate, possibly the whole domain).
 
-Likewise, $V_t(p)-g_t(p)$ is nonnegative and convex. If $g_t(1)\ge0$, no acquisition can improve on immediate trading at $p=1$: the outcome is already known, the winning payoff cannot increase with time, expiration can only destroy a nonnegative payoff, and information costs are nonnegative. Therefore $V_t(1)=g_t(1)$ and the set $\lbrace p:V_t(p)=g_t(p)\rbrace $ is a closed interval containing 1. If winning payoff is negative, trade may have no optimal region. Boundaries can coincide or involve ties.
+Likewise, $V_t(p)-g_t(p)$ is nonnegative and convex. If $g_t(1)\ge0$, no acquisition can improve on immediate trading at $p=1$: the outcome is already known, the winning payoff cannot increase with time, expiration can only destroy a nonnegative payoff, and information costs are nonnegative. Therefore $V_t(1)=g_t(1)$ and the set of beliefs satisfying $V_t(p)=g_t(p)$ is a closed interval containing 1. If winning payoff is negative, trade may have no optimal region. Boundaries can coincide or involve ties.
 
 Under the nondegenerate case of positive winning and negative losing payoffs, the strict continuation region between the outer stopping regions is an interval (or empty). This does **not** prove that the optimal source varies monotonically within that interval; multiple source switches or re-entrant source regions can occur. The numerical policy map exhibits such a case at $t=3$. The theorem also does not say that the boundaries vary monotonically with remaining time in arbitrary contract specifications.
 

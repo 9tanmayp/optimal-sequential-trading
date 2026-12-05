@@ -27,7 +27,7 @@ The five-step nominal policy begins with abstention at very low confidence, then
 
 ## Mathematical model
 
-Let the unknown trade outcome be $Y\in\lbrace 0,1\rbrace $ with posterior probability $p=\Pr(Y=1\mid\mathcal{F}_t)$. A successful trade yields $Gd^t-f$ and an unsuccessful one yields $-L-f$, where $d\in[0,1]$ is opportunity decay and $f$ is a transaction fee. Trading immediately has expected payoff
+Let the unknown trade outcome be binary ($Y=0$ or $Y=1$) with posterior probability $p=\Pr(Y=1\mid\mathcal{F}_t)$. A successful trade yields $Gd^t-f$ and an unsuccessful one yields $-L-f$, where $d\in[0,1]$ is opportunity decay and $f$ is a transaction fee. Trading immediately has expected payoff
 
 ```math
 g_t(p)=p(Gd^t-f)-(1-p)(L+f).
@@ -45,11 +45,15 @@ At the deadline, $V_H(p)=\max(0,g_H(p))$. At earlier steps:
 
 Define the continuation value for source $j$ as
 
-$C_{t,j}(p)=-c_j+(1-h_j)[q_j(p)V_{t+1}(p_j^+)+(1-q_j(p))V_{t+1}(p_j^-)].$
+```math
+C_{t,j}(p)=-c_j+(1-h_j)[q_j(p)V_{t+1}(p_j^+)+(1-q_j(p))V_{t+1}(p_j^-)].
+```
 
 The optimal value is then
 
-$V_t(p)=\max(0,g_t(p),C_{t,1}(p),\ldots,C_{t,J}(p)).$
+```math
+V_t(p)=\max(0,g_t(p),C_{t,1}(p),\ldots,C_{t,J}(p)).
+```
 
 Zero-probability branches are omitted. The implementation also generalizes the belief from a scalar to a probability vector over a latent outcome, a persistent shared information bit and an uncertain signal regime. The posterior over these variables is updated jointly rather than treating correlated signals as independent.
 
