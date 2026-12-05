@@ -1,4 +1,6 @@
-# Experimental report
+# Original experimental report
+
+> **Updated benchmark comparison:** the two illustrative heuristics in this report are intentionally untuned. See [competitive baselines and held-out stress tests](extended_results.md) for the stronger comparisons and revised research conclusions.
 
 ## Research design
 
@@ -68,7 +70,7 @@ By step 5, no more information may be acquired, so the trade threshold is approx
 
 ![Value function](../results/value_function.png)
 
-At five off-grid priors, the maximum absolute value error between the grid method and exact recursion was about 0.00867 at 101 points and 0.000414 at 501 points. At 2,001 and 8,001 points the observed errors for those five test cases were at floating-point precision. This is an empirical convergence check, not a uniform global error bound. See `grid_convergence.csv`.
+At five off-grid priors, the maximum absolute value error between the grid method and exact recursion was about 0.00867 at 101 points and 0.000414 at 501 points. At 2,001 and 8,001 points the observed errors for those five test cases were at floating-point precision. This is a pointwise empirical check, not a uniform global error bound. A piecewise-linear value function can be interpolated exactly within an affine segment, so the machine-precision errors at these selected priors do not establish global convergence. See `grid_convergence.csv`.
 
 ## 3. Premium versus cheap information
 
