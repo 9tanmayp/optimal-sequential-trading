@@ -133,6 +133,29 @@ function validate(rows){
  const missing={...test[0],q:[null,test[0].q[1],test[0].q[2]]};if(!replay([missing],cells,.01,0,"fixed2")[0].expired)throw Error("Missing observation not terminal");
  return "6 invariant checks passed";
 }
+function externalStudy(june, october){
+ const s=split(june), policies=["abstain","fixed0","fixed1","fixed2","myopic","dp"];
+ if(october.length!==862)throw Error("Expected 862 external markets");
+ const sorted=[...october].sort((a,b)=>a.open-b.open);
+ if(sorted.some((r,i)=>r.open<=Math.max(...june.map(x=>x.close))||(i>0&&r.open<sorted[i-1].close)||!([0,1].includes(r.y))))throw Error("External sample overlaps or invalid label");
+ for(const r of sorted)for(let t=0;t<3;t++){const q=r.q[t],anchor=r.open+(t+1)*60000;if(q&&!(q[0]+250<=anchor&&q[0]>=anchor-45000&&q[1]>=0&&q[1]<q[2]&&q[2]<=1))throw Error("External quote violation");}
+ const calibration=[0,1,2].map(t=>{
+  const cells=fit(s.train,0,0), v=sorted.filter(r=>available(r,t));
+  return {stage:t,n:v.length,marketBrier:average(v.map(r=>(midpoint(r.q[t])-r.y)**2)),modelBrier:average(v.map(r=>((cells[t][bucket(r.q[t])].p??midpoint(r.q[t]))-r.y)**2))};
+ });
+ const scenarios=[];
+ for(const charge of [0,.01,.02,.05])for(const waitCost of [0,.0025]){
+  const cells=fit(s.train,charge,waitCost);
+  const validation=Object.fromEntries(policies.map(p=>[p,metrics(replay(s.validation,cells,charge,waitCost,p))]));
+  const baseline=policies.filter(p=>p!=="dp").sort((a,b)=>validation[b].mean-validation[a].mean)[0];
+  const series=Object.fromEntries(policies.map(p=>[p,replay(sorted,cells,charge,waitCost,p)]));
+  const dayKeys=[...new Set(sorted.map(r=>new Date(r.open).toISOString().slice(0,10)))];
+  const daily=dayKeys.map(day=>({day,n:series.dp.filter(r=>new Date(r.open).toISOString().startsWith(day)).length,dp:average(series.dp.filter(r=>new Date(r.open).toISOString().startsWith(day)).map(r=>r.payoff)),baseline:average(series[baseline].filter(r=>new Date(r.open).toISOString().startsWith(day)).map(r=>r.payoff))}));
+  scenarios.push({charge,waitCost,baseline,test:Object.fromEntries(policies.map(p=>[p,metrics(series[p])])),paired:blockInterval(series.dp,series[baseline]),daily});
+ }
+ return {scope:"Frozen June model; independent October provider and dates; hypothetical quote-replay only",contracts:sorted.length,firstOpen:new Date(sorted[0].open).toISOString(),lastClose:new Date(sorted.at(-1).close).toISOString(),coverage:[0,1,2].map(t=>sorted.filter(r=>available(r,t)).length),calibration,scenarios};
+}
+
 async function main(){
  if(process.argv.includes("--refresh")){
    const fetchText=async name=>{const r=await fetch(upstream+name);if(!r.ok)throw Error(name+": "+r.status);return r.text();};
@@ -141,6 +164,14 @@ async function main(){
  }
  const rows=JSON.parse(await readFile(data,"utf8"));
  console.log(validate(rows));
+ const externalIndex=process.argv.indexOf("--holdout");
+ if(externalIndex>=0){
+   const other=JSON.parse(await readFile(process.argv[externalIndex+1],"utf8"));
+   const result=externalStudy(rows,other);
+   const externalOutput=resolve(root,"results/empirical/external_holdout.json");
+   await mkdir(dirname(externalOutput),{recursive:true});await writeFile(externalOutput,JSON.stringify(result,null,2)+"\n");
+   console.log("EXTERNAL_HOLDOUT_JSON="+JSON.stringify(result));return;
+ }
  const result=evaluateStudy(rows);
  if(process.argv.includes("--check")){
    const expected=JSON.parse(await readFile(output,"utf8"));
