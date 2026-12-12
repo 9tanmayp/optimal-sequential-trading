@@ -12,6 +12,14 @@ The project now includes a reproducible **one-day historical quote-replay study*
 
 At a hypothetical 1¢ charge and zero wait cost, the test mean is -0.04694 USD per contract for DP versus -0.06139 for the validation-selected simpler baseline (myopic). The paired difference is 0.01444; one day is not enough to establish generalization. Reproduce offline with `node scripts/empirical.mjs --check` (Node 20+).
 
+### Independent historical validation
+
+The June model was frozen before an additional out-of-sample evaluation of **862 contracts** from an independently captured PolyOrderbooks archive (3–6 October 2026). Across both archives, the empirical study covers **1,150 contracts**. The second sample's market-midpoint forecasts outperformed the fitted model at all three observation stages; the learned DP policy had negative hypothetical mean payoff in every tested friction setting. At the primary one-cent setting, its mean was −2.02¢ per eligible contract versus −1.75¢ for the validation-selected myopic comparator. This is a negative result, not a trading signal.
+
+![Independent validation comparison](results/empirical/holdout.svg)
+
+[Locked holdout protocol and executed results](docs/external_holdout.md) · [machine-readable external results](results/empirical/external_holdout.json) · [successful independent CI run](https://github.com/9tanmayp/optimal-sequential-trading/actions/runs/48971850454).
+
 ## Synthetic key findings
 
 | Nominal policy | Expected net payoff |
