@@ -2,9 +2,17 @@
 
 **When does another observation justify its cost, and when is a simple trading rule almost as good as optimal planning?**
 
-This project solves a finite-horizon Bayesian stopping problem with competing information sources, execution fees, decay and expiration. It compares exact dynamic programming with deliberately competitive simpler policies, then tests robustness and informative quote survival. All experiments are synthetic; results are expected net payoff units, not real-market returns.
+This project solves a finite-horizon Bayesian stopping problem with competing information sources, execution fees, decay and expiration. It compares exact dynamic programming with deliberately competitive simpler policies, then tests robustness and informative quote survival. The original experiments are synthetic; their results are expected net payoff units, not real-market returns. A separate empirical pilot uses real historical prediction-market quotes.
 
-## Key findings
+## Empirical extension — historical Polymarket pilot
+
+The project now includes a reproducible **one-day historical quote-replay study** using all 288 non-overlapping five-minute BTC prediction contracts from the public Marketlens archive (2026-06-15 UTC). It tests the value of waiting when the execution price changes with public information. Chronological training/validation/test splits, settlement-label embargoes, timestamp-safe quote selection, calibration benchmarks, hypothetical friction sensitivity and paired block resampling are implemented. The result is a pilot, not evidence of executable alpha; quotes can be stale and no actual fills are modeled.
+
+[Empirical methodology and actual results](docs/empirical.md) · [machine-readable results](results/empirical/pilot.json) · [reproducible code](scripts/empirical.mjs) · [derived dataset](data/empirical/polymarket_5m_20260615.json).
+
+At a hypothetical 1¢ charge and zero wait cost, the test mean is -0.04694 USD per contract for DP versus -0.06139 for the validation-selected simpler baseline (myopic). The paired difference is 0.01444; one day is not enough to establish generalization. Reproduce offline with `node scripts/empirical.mjs --check` (Node 20+).
+
+## Synthetic key findings
 
 | Nominal policy | Expected net payoff |
 |---|---:|

@@ -1,0 +1,26 @@
+name: Empirical research reproducibility
+on:
+  push:
+    paths:
+      - 'scripts/empirical.mjs'
+      - 'data/empirical/**'
+      - 'results/empirical/**'
+      - '.github/workflows/empirical.yml'
+  pull_request:
+    paths:
+      - 'scripts/empirical.mjs'
+      - 'data/empirical/**'
+      - 'results/empirical/**'
+      - '.github/workflows/empirical.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/empirical.mjs --check
