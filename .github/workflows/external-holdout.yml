@@ -1,0 +1,28 @@
+name: Independent historical holdout
+on:
+  push:
+    paths:
+      - 'scripts/external_panel.py'
+      - '.github/workflows/external-holdout.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install 'pandas==2.2.3' 'pyarrow==19.0.1' 'numpy==2.2.4'
+      - run: python scripts/external_panel.py --download --parquet /tmp/btc.parquet --output /tmp/external_panel.json
+      - run: node scripts/empirical.mjs --holdout /tmp/external_panel.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-holdout
+          path: results/empirical/external_holdout.json
